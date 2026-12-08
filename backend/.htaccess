@@ -1,0 +1,15 @@
+# Enable Apache's URL rewriting module.
+RewriteEngine On
+
+# If the requested file actually exists,
+# allow Apache to access it normally.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+
+# If the requested directory actually exists,
+# allow Apache to access it normally.
+RewriteCond %{REQUEST_FILENAME} -d
+
+RewriteRule ^ - [L]
+
+# Send all other requests to the API entry point.
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
